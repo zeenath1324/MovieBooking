@@ -1,0 +1,257 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #05050a;
+    color: #f1f5f9;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #05050a;
+    color: #f1f5f9;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Outfit", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.cine-glass {
+  background: linear-gradient(145deg, rgba(17, 13, 30, 0.78), rgba(8, 10, 22, 0.84));
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.cine-glass-solid {
+  background: rgba(10, 9, 20, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.cine-hairline {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+.cine-bg-radial {
+  background-image:
+    radial-gradient(60% 45% at 18% 0%, rgba(76, 29, 149, 0.24), transparent 70%),
+    radial-gradient(50% 40% at 88% 8%, rgba(37, 99, 235, 0.2), transparent 68%);
+}
+
+/* ---------- Cinematic Keyframes (compositor-only: transform & opacity) ---------- */
+
+@keyframes cine-float-particle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(14px, -28px, 0) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+@keyframes cine-spotlight-left {
+  0%, 100% {
+    transform: rotate(-18deg) translate3d(-4%, 0, 0);
+    opacity: 0.34;
+  }
+  50% {
+    transform: rotate(-6deg) translate3d(5%, 0, 0);
+    opacity: 0.56;
+  }
+}
+
+@keyframes cine-spotlight-right {
+  0%, 100% {
+    transform: rotate(18deg) translate3d(4%, 0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: rotate(6deg) translate3d(-5%, 0, 0);
+    opacity: 0.54;
+  }
+}
+
+@keyframes cine-logo-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cine-hero-kenburns {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes cine-cta-shimmer {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes cine-reel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cine-reel-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cine-loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.cine-particle {
+  animation: cine-float-particle var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.cine-beam-left {
+  animation: cine-spotlight-left 11s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.cine-beam-right {
+  animation: cine-spotlight-right 13s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.cine-logo-sweep {
+  animation: cine-logo-sweep 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+  will-change: transform, opacity;
+}
+
+.cine-kenburns {
+  animation: cine-hero-kenburns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cine-cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.cine-cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+}
+
+.cine-cta-btn:hover::after {
+  animation: cine-cta-shimmer 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cine-reel {
+  animation: cine-reel-spin 4.2s linear infinite;
+}
+
+.cine-reel-reverse {
+  animation: cine-reel-spin-reverse 6s linear infinite;
+}
+
+.cine-loader-track {
+  animation: cine-loading-bar 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Custom glowing hover border for movie cards */
+.cine-card-glow {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.cine-card-glow:hover {
+  border-color: rgba(139, 92, 246, 0.65);
+  box-shadow:
+    0 16px 38px -12px rgba(76, 29, 149, 0.45),
+    0 0 0 1px rgba(59, 130, 246, 0.35),
+    0 0 28px -4px rgba(37, 99, 235, 0.32);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222038;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b3760;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cine-particle,
+  .cine-beam-left,
+  .cine-beam-right,
+  .cine-kenburns,
+  .cine-reel,
+  .cine-reel-reverse,
+  .cine-loader-track {
+    animation: none !important;
+  }
+}

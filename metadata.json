@@ -1,0 +1,6 @@
+{
+  "name": "CINEVERSE 3D",
+  "description": "Experience Movies. Book Your Seat. Futuristic 3D cinema auditorium ticket booking with live seat locking, real-time updates, demo payment checkout, and QR digital tickets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
